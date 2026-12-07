@@ -1,3 +1,10 @@
+# [10.2.0](https://github.com/bigcommerce/stencil-cli/compare/10.1.2...10.2.0) (2026-12-07)
+
+
+### Features
+
+* Serve local theme assets from the local renderer in Makeswift preview ([#1428](https://github.com/bigcommerce/stencil-cli/issues/1428)) ([cd25c7f](https://github.com/bigcommerce/stencil-cli/commit/cd25c7fe39d77070d1193cc579b3563718679c21))
+
 ## [10.1.1](https://github.com/bigcommerce/stencil-cli/compare/10.1.0...10.1.1) (2026-10-23)
 
 
