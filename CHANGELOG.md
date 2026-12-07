@@ -1,3 +1,10 @@
+## [10.2.1](https://github.com/bigcommerce/stencil-cli/compare/10.2.0...10.2.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* TRAC-2717 Use the Storefront language list in local previews ([#1429](https://github.com/bigcommerce/stencil-cli/issues/1429)) ([d139eb9](https://github.com/bigcommerce/stencil-cli/commit/d139eb9510d2db3665585fe4e0fb5d5ae068a6ef))
+
 # [10.2.0](https://github.com/bigcommerce/stencil-cli/compare/10.1.2...10.2.0) (2026-12-07)
 
 
