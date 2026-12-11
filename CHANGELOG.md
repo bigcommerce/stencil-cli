@@ -1,3 +1,10 @@
+## [10.2.2](https://github.com/bigcommerce/stencil-cli/compare/10.2.1...10.2.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* TRAC-2680 Send Referer header with Stencil CLI requests ([#1432](https://github.com/bigcommerce/stencil-cli/issues/1432)) ([af438a7](https://github.com/bigcommerce/stencil-cli/commit/af438a71cb35436ab25b0aba34115d41d7eb4c43))
+
 ## [10.2.1](https://github.com/bigcommerce/stencil-cli/compare/10.2.0...10.2.1) (2026-12-07)
 
 
