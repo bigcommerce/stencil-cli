@@ -201,7 +201,9 @@ internals.parseResponse = async (bcAppData, request, response, responseArgs) => 
     const entityId = response2.data.entity_id;
     const pageType = getPageType(templateFile);
     let regionResponse = [];
-    if (pageType) {
+    // some pages (e.g. login) have no storefront API token, so regions can't be fetched
+    const accessToken = response2.data.context?.settings?.storefront_api?.token;
+    if (pageType && accessToken) {
         // create request signature and use cache, if available
         const graphQLUrlSignature = internals.sha1sum(internals.options.storeUrl + '/graphql');
         const graphQLQuerySignature = internals.sha1sum(pageType + entityId);
@@ -212,14 +214,14 @@ internals.parseResponse = async (bcAppData, request, response, responseArgs) => 
         } else {
             if (typeof entityId === 'number') {
                 regionResponse = await contentApiClient.getRenderedRegionsByPageTypeAndEntityId({
-                    accessToken: response2.data.context.settings.storefront_api.token,
+                    accessToken,
                     storeUrl: internals.options.storeUrl,
                     pageType,
                     entityId,
                 });
             } else {
                 regionResponse = await contentApiClient.getRenderedRegionsByPageType({
-                    accessToken: response2.data.context.settings.storefront_api.token,
+                    accessToken,
                     storeUrl: internals.options.storeUrl,
                     pageType,
                 });
