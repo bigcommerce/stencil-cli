@@ -10,6 +10,7 @@ import langAssembler from '../../../lib/lang-assembler.js';
 import ThemeConfig from '../../../lib/theme-config.js';
 import { readFromStream } from '../../../lib/utils/asyncUtils.js';
 import { PACKAGE_INFO } from '../../../constants.js';
+import PencilResponse from './responses/pencil-response.js';
 
 const themeConfigManager = ThemeConfig.getInstance(
     path.join(process.cwd(), 'test/_mocks/themes/valid'),
@@ -170,6 +171,24 @@ describe('Renderer Plugin', () => {
         const localServerResponse = await server.inject(browserRequest);
         expect(localServerResponse.statusCode).toEqual(401);
         expect(localServerResponse.payload).toEqual(storefrontServerResponseData);
+    });
+    it('should render a page whose context has no storefront API token', async () => {
+        axiosMock
+            .onGet()
+            .replyOnce(200, { pencil_response: true }, {})
+            .onGet()
+            .replyOnce(200, { template_file: 'pages/page', context: { settings: {} } }, {});
+
+        // template rendering is covered elsewhere
+        const render = jest
+            .spyOn(PencilResponse.prototype, 'respond')
+            .mockImplementation((request, h) => h.response('rendered'));
+
+        const localServerResponse = await server.inject({ method: 'GET', url: '/login.php' });
+        render.mockRestore();
+
+        expect(localServerResponse.statusCode).toEqual(200);
+        expect(axiosMock.history.post).toHaveLength(0);
     });
     describe('when the storefront server response is Success and content-type is "text/html"', () => {
         const browserRequest = {
